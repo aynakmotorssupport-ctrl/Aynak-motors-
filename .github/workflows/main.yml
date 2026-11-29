@@ -1,4 +1,4 @@
-name: Aynak Motors Android APK
+name: Aynak Motors Android APK V89
 
 on:
   workflow_dispatch:
@@ -28,7 +28,7 @@ jobs:
       - name: Prepare web files
         run: |
           mkdir -p www
-          unzip -o AYNAK_MOTORS_V88.zip -d www
+          unzip -o AYNAK_MOTORS_V89.zip -d www
           find www -name '*.sql' -delete
           test -f www/index.html
 
@@ -51,10 +51,10 @@ jobs:
 
       - name: Prepare APK
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk Aynak-Motors-V88.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk Aynak-Motors-V89.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Aynak-Motors-V88
-          path: Aynak-Motors-V88.apk
+          name: Aynak-Motors-V89
+          path: Aynak-Motors-V89.apk
